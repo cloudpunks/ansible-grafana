@@ -149,7 +149,7 @@
     - grafana_installation == 'native'
   register: grafana_plugins_list
   changed_when: false
-  ansible.builtin.command: grafana-cli plugins ls
+  ansible.builtin.command: grafana-cli --homepath /usr/share/grafana plugins ls
   tags:
     - grafana
 
@@ -163,7 +163,7 @@
   notify:
     - Restart grafana
   changed_when: false
-  ansible.builtin.command: "grafana-cli plugins install {{ item.name | default(item) }}"
+  ansible.builtin.command: "grafana-cli --homepath /usr/share/grafana plugins install {{ item.name | default(item) }}"
   tags:
     - grafana
 
@@ -177,7 +177,7 @@
   notify:
     - Restart grafana
   changed_when: false
-  ansible.builtin.command: "grafana-cli plugins remove {{ item.name | default(item) }}"
+  ansible.builtin.command: "grafana-cli --homepath /usr/share/grafana plugins remove {{ item.name | default(item) }}"
   tags:
     - grafana
 
